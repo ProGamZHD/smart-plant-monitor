@@ -20,16 +20,24 @@
 <meta name="description" content="Live dashboard for Smart Plant Monitor: soil moisture, light, temperature, humidity and water-tank level from an ESP32 sensor node, updated every minute, with watering history, 24-hour trends, a live camera and plant-intelligence forecasts.">
 <meta name="author" content="Kyaw Phone Lwin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<link rel="canonical" href="https://smartplantmonitor.com/dashboard.html">
+<meta name="theme-color" content="#0b1d14">
+  <link rel="icon" href="/assets/img/favicon.v58.ico" sizes="16x16 32x32 48x48">
+  <link rel="canonical" href="https://smartplantmonitor.com/dashboard.html">
 <meta property="og:site_name" content="Smart Plant Monitor">
 <meta property="og:title" content="Live dashboard — Smart Plant Monitor">
 <meta property="og:description" content="Live dashboard for Smart Plant Monitor: soil moisture, light, temperature, humidity and water-tank level from an ESP32 sensor node, updated every minute, with watering history, 24-hour trends, a live camera and plant-intelligence forecasts.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://smartplantmonitor.com/dashboard.html">
 <meta property="og:locale" content="en_SG">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://smartplantmonitor.com/assets/img/og-cover.v57.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The real plant in its pot in a corridor, its sensor box beside it, with the words &quot;This plant waters itself.&quot;">
+  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Live dashboard — Smart Plant Monitor">
 <meta name="twitter:description" content="Live dashboard for Smart Plant Monitor: soil moisture, light, temperature, humidity and water-tank level from an ESP32 sensor node, updated every minute, with watering history, 24-hour trends, a live camera and plant-intelligence forecasts.">
+  <meta name="twitter:image" content="https://smartplantmonitor.com/assets/img/og-cover.v57.jpg">
+  <meta name="twitter:image:alt" content="The real plant in its pot in a corridor, its sensor box beside it, with the words &quot;This plant waters itself.&quot;">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -46,7 +54,14 @@
    "mainEntity": {
     "@id": "https://smartplantmonitor.com/dashboard.html#app"
    },
-   "inLanguage": "en"
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://smartplantmonitor.com/assets/img/og-cover.v57.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "dateModified": "2026-11-30"
   },
   {
    "@type": "WebApplication",
@@ -7504,7 +7519,7 @@ body.spm-login-open .login-card{position:relative !important;z-index:1 !importan
       + ".spm-rel-p.failing,.spm-rel-p.no_data{background:rgba(248,113,113,.14);border-color:rgba(248,113,113,.45);color:#f6b0b0}"
       + ".spm-rel-m{font-size:11.5px;color:#a9c9bb;font-family:var(--spm-mono,'JetBrains Mono',ui-monospace,Consolas,monospace);font-variant-numeric:tabular-nums}"
       + ".spm-rel-why{grid-column:1/-1;font-size:12px;color:#d3ece0;line-height:1.45}"
-      + ".spm-rel-why i{font-style:normal;color:#9fd0bf}"
+      + ".spm-rel-why i{font-style:normal;color:#9fd0bf}.spm-rel-key{font-size:11.5px;color:#7f9a8b;line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px solid rgba(159,208,191,.10)}"
       + ".spm-rel-log{margin-top:10px;padding-top:8px;border-top:1px solid rgba(159,208,191,.16)}"
       + ".spm-rel-log-h{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7a9a89;margin-bottom:4px}"
       + ".spm-rel-ev{font-size:12px;color:#d3ece0;line-height:1.45;padding:3px 0}"
@@ -8284,9 +8299,23 @@ body.spm-login-open .login-card{position:relative !important;z-index:1 !importan
           var pill=el("span","spm-rel-p "+g,gname(g)+(v.recovering_6h?" · improving":""));
           row.appendChild(pill);
           var x=v.h24||{},parts=[];
+          /* v58 (2 Dec 2026): counts, not rounded percentages. "0.0 % jumps"
+             hid a real soil jump and a tank flicking 1-2 cm; the cloud now
+             separates glitches (sensor faults) from real changes (watering,
+             water taken out), and these say how many of each. */
+          var U={soil:" pts",water:" cm"}[k]||"";
           if(f(x.coverage_pct,0)!=null)parts.push(f(x.coverage_pct,0)+" % of readings usable");
-          if(f(x.jump_pct,1)!=null&&k!=="light")parts.push(f(x.jump_pct,1)+" % jumps");
-          if(k==="water"&&f(x.noise_cm,1)!=null)parts.push("±"+f(x.noise_cm,1)+" cm/min");
+          if(k!=="light"){
+            if(x.glitches!=null){var gn=Number(x.glitches)||0;
+              parts.push(gn===0?"no glitches":(gn+" glitch"+(gn>1?"es":"")+(x.largest_glitch!=null&&U?" (largest "+f(x.largest_glitch,1)+U+")":"")));}
+            else if(x.jumps!=null){var jn=Number(x.jumps)||0;parts.push(jn===0?"no sudden jumps":jn+" sudden jump"+(jn>1?"s":""));}
+            var rc=Number(x.real_changes)||0;
+            if(rc>0){var lc=x.last_change,t=rc+" real change"+(rc>1?"s":"");
+              var VU={soil:[0," %"],water:[1," cm"]}[k]||[1,""];
+              if(lc&&lc.from!=null&&lc.to!=null)t+=(rc>1?", last ":": ")+f(lc.from,VU[0])+" → "+f(lc.to,VU[0])+VU[1]+(clock(lc.ts)?" at "+clock(lc.ts).split(", ")[1]:"");
+              parts.push(t);}
+          }
+          if(k==="water"&&f(x.noise_cm,1)!=null)parts.push((x.glitches!=null?"wobble ±":"±")+f(x.noise_cm,1)+" cm"+(x.glitches!=null?"":"/min"));
           row.appendChild(el("div","spm-rel-m",parts.join(" · ")));
           if(g&&g!=="ok"&&g!=="insufficient"){
             var why=el("div","spm-rel-why");
@@ -8298,6 +8327,8 @@ body.spm-login-open .login-card{position:relative !important;z-index:1 !importan
           }
           box.appendChild(row);
         });
+        var _hasNew=order.some(function(k){var s=rel.sensors[k];return s&&s.h24&&s.h24.glitches!=null;});
+        if(_hasNew)box.appendChild(el("div","spm-rel-key","Glitch: a reading that jumped further than the sensor can really change, usually straight back. Real change: watering by hand, or water taken out of or added to the tank; not a fault. Pump runs are left out."));
         var ch=Array.isArray(rel.changes)?rel.changes:[];
         var log=el("div","spm-rel-log");
         log.appendChild(el("div","spm-rel-log-h","Recorded changes"));
@@ -8315,6 +8346,7 @@ body.spm-login-open .login-card{position:relative !important;z-index:1 !importan
       })();
 
       /* v6.1: data-quality chips from the daily summary. */
+      var _covChips=null;
       if(daily&&daily.length){
         var _best=null;
         for(var _dj=0;_dj<daily.length;_dj++){
@@ -8339,12 +8371,20 @@ body.spm-login-open .login-card{position:relative !important;z-index:1 !importan
           if(_dnow&&_dnow.length){
             _cc.appendChild(el("span","spm-ml-chip","sensors down now \u00B7 "+_dnow.join(", "))); _cany=true;
           }
-          if(_cany)card.appendChild(_cc);
+          if(_cany)_covChips=_cc;
         }
       }
 
+      /* v58 (2 Dec 2026): the coverage chip used to sit alone on its own row.
+         It now leads the model-status row (desktop and phone alike); it only
+         gets a row of its own when there is no model status to join. */
+      if(_covChips&&!(pred.model_status&&pred.model_status.length))card.appendChild(_covChips);
+
       if(pred.model_status && pred.model_status.length){
         var chips=el("div","spm-ml-chips"); var anyCollect=false;
+        if(_covChips){[].slice.call(_covChips.childNodes).forEach(function(n){
+          if(n.nodeType===1&&!n.querySelector(".dot")){var t=n.textContent;n.textContent="";n.appendChild(el("span","dot"));n.appendChild(el("span",null,t));}
+          chips.appendChild(n);});}
         pred.model_status.forEach(function(m){
           var mst=String(m.state||""); var on=/active|ready|trained/i.test(mst); var coll=isCollecting(mst); if(coll)anyCollect=true;
           var c=el("div","spm-ml-chip"+(on?" on":(coll?" collect":"")));

@@ -39,16 +39,24 @@ body>header{view-transition-name:spm-header}
 <meta name="description" content="A real plant that waters itself, built and published live by Kyaw Phone Lwin. An ESP32 reads soil moisture, light, temperature, humidity and tank level every minute, applies nine safety checks before it waters, and sends everything to AWS for a live dashboard, analytics and a daily growth journal.">
 <meta name="author" content="Kyaw Phone Lwin">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<link rel="canonical" href="https://smartplantmonitor.com/">
+<meta name="theme-color" content="#0b1d14">
+  <link rel="icon" href="/assets/img/favicon.v58.ico" sizes="16x16 32x32 48x48">
+  <link rel="canonical" href="https://smartplantmonitor.com/">
 <meta property="og:site_name" content="Smart Plant Monitor">
 <meta property="og:title" content="Smart Plant Monitor — a real plant that waters itself, published live">
 <meta property="og:description" content="A real plant that waters itself, built and published live by Kyaw Phone Lwin. An ESP32 reads soil moisture, light, temperature, humidity and tank level every minute, applies nine safety checks before it waters, and sends everything to AWS for a live dashboard, analytics and a daily growth journal.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://smartplantmonitor.com/">
 <meta property="og:locale" content="en_SG">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://smartplantmonitor.com/assets/img/og-cover.v57.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The real plant in its pot in a corridor, its sensor box beside it, with the words &quot;This plant waters itself.&quot;">
+  <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Smart Plant Monitor — a real plant that waters itself, published live">
 <meta name="twitter:description" content="A real plant that waters itself, built and published live by Kyaw Phone Lwin. An ESP32 reads soil moisture, light, temperature, humidity and tank level every minute, applies nine safety checks before it waters, and sends everything to AWS for a live dashboard, analytics and a daily growth journal.">
+  <meta name="twitter:image" content="https://smartplantmonitor.com/assets/img/og-cover.v57.jpg">
+  <meta name="twitter:image:alt" content="The real plant in its pot in a corridor, its sensor box beside it, with the words &quot;This plant waters itself.&quot;">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -75,7 +83,19 @@ body>header{view-transition-name:spm-header}
    "@type": "Person",
    "@id": "https://smartplantmonitor.com/#kyaw",
    "name": "Kyaw Phone Lwin",
-   "url": "https://smartplantmonitor.com/#about"
+   "url": "https://smartplantmonitor.com/#about",
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "National University of Singapore",
+    "url": "https://www.nus.edu.sg/"
+   },
+   "knowsAbout": [
+    "Internet of Things",
+    "Embedded systems",
+    "ESP32",
+    "Sensors",
+    "AWS"
+   ]
   },
   {
    "@type": "WebPage",
@@ -89,45 +109,14 @@ body>header{view-transition-name:spm-header}
    "author": {
     "@id": "https://smartplantmonitor.com/#kyaw"
    },
-   "inLanguage": "en"
-  },
-  {
-   "@type": "FAQPage",
-   "@id": "https://smartplantmonitor.com/#faq",
-   "mainEntity": [
-    {
-     "@type": "Question",
-     "name": "What is Smart Plant Monitor?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "A real potted plant fitted with an ESP32 sensor node. It reads soil moisture, light, temperature, humidity and the water-tank level every minute, publishes them live on this site, and waters the plant from its own tank when the soil gets dry."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Is the sensor data real or simulated?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Real. Every reading comes from physical sensors on one living plant. Gaps in the record are shown as gaps, not filled in."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "How does it decide when to water?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "The board decides, not the cloud. It waters only when its safety checks pass, including: soil below the dry threshold for three readings in a row, enough water in the tank, at least 30 minutes since the last run, fewer than six automatic runs that day, a healthy soil reading, and no pause from earlier runs that did not raise the moisture."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What hardware does it use?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "An ESP32 with a capacitive soil-moisture probe (DFRobot SEN0308), a DHT22 temperature and humidity sensor, a BH1750 light sensor, an HC-SR04 ultrasonic tank gauge, a relay-driven pump and two servos, plus a separate ESP32-S3 camera for the live view."
-     }
-    }
-   ]
+   "inLanguage": "en",
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://smartplantmonitor.com/assets/img/og-cover.v57.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "dateModified": "2026-11-30"
   },
   {
    "@type": "Report",
@@ -140,13 +129,17 @@ body>header{view-transition-name:spm-header}
    },
    "isPartOf": {
     "@id": "https://smartplantmonitor.com/#website"
-   }
+   },
+   "datePublished": "2026-11-13",
+   "inLanguage": "en"
   }
  ]
 }
 </script>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: an exhibition, one subject per chapter. Plant photo, plant from above with readings around it, one floating board, one floating cloud module on a pale mist panel, the data path, the real dashboard. The field photo stays fixed behind. Single theme by choice. */
 :root{color-scheme:dark;--bg:#0b1d14;--text:#e9f4ed;--muted:#b4cdbf;--leaf:#6ee7a6;--leaf2:#34d399;--line:rgba(150,200,170,.2);--glass:rgba(11,28,20,.72);--pale:rgba(240,246,242,.9);--ink:#0d2a1d;--ink2:#48635a;--leaf-dark:#0f7a4f;--dry:#e0b070;
